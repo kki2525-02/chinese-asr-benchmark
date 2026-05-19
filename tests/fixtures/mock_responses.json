@@ -1,0 +1,229 @@
+{
+  "L1_001": {
+    "whisper_result": "明天下午三点在第二会议室开会讨论第四季度的预算安排",
+    "baidu_result":   "明天下午三点在第二会议室开会讨论第四季度的预算安排。",
+    "aliyun_result":  "明天下午三点在第二会议室开会讨论第四季度的预算安排"
+  },
+  "L1_002": {
+    "whisper_result": "上周五我们提交的项目验收报告已经通过了部门评审",
+    "baidu_result":   "上周五我们提交的项目验收报告已经通过了部门评审。",
+    "aliyun_result":  "上周五我们提交的项目验收报告已经通过了部门评审。"
+  },
+  "L1_003": {
+    "whisper_result": "请把这份合同发送到对方负责人的邮箱里",
+    "baidu_result":   "请把这份合同发送到对方负责人的邮箱里。",
+    "aliyun_result":  "请把这份合同发送给对方负责人的邮箱里。"
+  },
+  "L1_004": {
+    "whisper_result": "今年公司年会安排在十二月二十三号晚上六点",
+    "baidu_result":   "今年公司年会安排在12月23号晚上6点。",
+    "aliyun_result":  "今年公司年会安排在十二月二十三日晚上六点"
+  },
+  "L1_005": {
+    "whisper_result": "建议大家在周末之前完成线上培训课程的所有作业",
+    "baidu_result":   "建议大家在周末之前完成线上培训课程的所有作业。",
+    "aliyun_result":  "建议大家在周末之前完成在线培训课程的所有作业。"
+  },
+  "L1_006": {
+    "whisper_result": "新员工入职手续办理需要带身份证原件和一寸照片两张",
+    "baidu_result":   "新员工入职手续办理需要带身份证原件和一寸照片两张。",
+    "aliyun_result":  "新员工入职手续办理需要带身份证原件和1寸照片两张。"
+  },
+  "L1_007": {
+    "whisper_result": "我们打算在春节后开始进行下一轮市场调研工作",
+    "baidu_result":   "我们打算在春节后开始进行下一轮市场调研工作。",
+    "aliyun_result":  "我们打算在春节之后开始进行下一轮市场调研工作。"
+  },
+  "L1_008": {
+    "whisper_result": "刚才那个客户提出的需求需要技术团队进一步评估可行性",
+    "baidu_result":   "刚才那个客户提出的需求需要技术团队进一步评估可行性。",
+    "aliyun_result":  "刚才那位客户提出的需求需要技术团队进一步评估可行性。"
+  },
+  "L1_009": {
+    "whisper_result": "财务部要求所有报销单据必须在本月底之前提交",
+    "baidu_result":   "财务部要求所有报销单据必须在本月底之前提交。",
+    "aliyun_result":  "财务部要求所有报销单据必须在本月底之前递交。"
+  },
+  "L1_010": {
+    "whisper_result": "请大家注意保护个人隐私信息不要随意泄露给陌生人",
+    "baidu_result":   "请大家注意保护个人隐私信息不要随意泄露给陌生人。",
+    "aliyun_result":  "请大家注意保护个人隐私信息不要随便泄露给陌生人。"
+  },
+  "L1_011": {
+    "whisper_result": "这条地铁线路预计在明年五月正式开通运营",
+    "baidu_result":   "这条地铁线路预计在明年5月正式开通运营。",
+    "aliyun_result":  "这条地铁线路预计于明年五月正式开通运营。"
+  },
+  "L1_012": {
+    "whisper_result": "最近天气变化比较大记得多准备一件外套以防感冒",
+    "baidu_result":   "最近天气变化比较大,记得多准备一件外套以防感冒。",
+    "aliyun_result":  "最近天气变化比较大记得多准备件外套以防感冒。"
+  },
+  "L1_013": {
+    "whisper_result": "我家小区门口新开了一家二十四小时营业的便利店",
+    "baidu_result":   "我家小区门口新开了一家24小时营业的便利店。",
+    "aliyun_result":  "我家小区门口新开了家24小时营业的便利店。"
+  },
+  "L1_014": {
+    "whisper_result": "周末有空一起去看那场新上映的国产电影怎么样",
+    "baidu_result":   "周末有空一起去看那场新上映的国产电影怎么样?",
+    "aliyun_result":  "周末有空一起去看那场新上映的国产电影怎么样"
+  },
+  "L1_015": {
+    "whisper_result": "听说北京的秋天最适合去香山看红叶非常漂亮",
+    "baidu_result":   "听说北京的秋天最适合去香山看红叶非常漂亮。",
+    "aliyun_result":  "听说北京的秋天最适合到香山看红叶非常漂亮。"
+  },
+
+  "L2_001": {
+    "whisper_result": "我用Python写了一段代码可以调用OpenAI的API完成文本生成",
+    "baidu_result":   "我用拍森写了一段代码可以调用open AI的a pi完成文本生成。",
+    "aliyun_result":  "我用python写了一段代码可以调用OpenAI的api完成文本生成。"
+  },
+  "L2_002": {
+    "whisper_result": "明天下午有一个关于Kubernetes部署方案的technical review",
+    "baidu_result":   "明天下午有一个关于库伯耐特斯部署方案的特克尼科review。",
+    "aliyun_result":  "明天下午有一个关于kubernetes部署方案的technical review。"
+  },
+  "L2_003": {
+    "whisper_result": "这个产品的MVP版本预计在Q3之前上线公测",
+    "baidu_result":   "这个产品的mvp版本预计在Q3之前上线公测。",
+    "aliyun_result":  "这个产品的mvp版本预计在第三季度之前上线公测。"
+  },
+  "L2_004": {
+    "whisper_result": "咋们这边等下到饭点儿了咋安排啊去外面吃还是叫外卖",
+    "baidu_result":   "咱们这边等下到饭点了怎么安排啊去外面吃还是叫外卖。",
+    "aliyun_result":  "咱们这边等下到饭点儿了咋安排啊去外面吃还是叫外卖。"
+  },
+  "L2_005": {
+    "whisper_result": "弄今早了来啥地方吃饭啊我请弄吃顿好的",
+    "baidu_result":   "你今天在哪里吃饭啊我请你吃顿好的。",
+    "aliyun_result":  "侬今朝在啥地方吃饭啊我请侬吃顿好的"
+  },
+  "L2_006": {
+    "whisper_result": "实际上这个噪声环境下识别准确率会显著下降这一点需要在评测时单独考虑",
+    "baidu_result":   "实际上这个噪声环境下识别准确率会显著下降这一点需要在评测时单独考虑。",
+    "aliyun_result":  "实际上在这个噪声环境下识别准确率会显著下降这一点需要在评测时单独考虑。"
+  },
+  "L2_007": {
+    "whisper_result": "刚才那位顾客的诉求是希望尽快收到退款联系仓库确认包裹状态",
+    "baidu_result":   "刚才那位顾客的诉求是希望尽快收到退款请联系仓库确认包裹状态。",
+    "aliyun_result":  "刚才那位顾客的诉求是希望尽快收到退款请你联系仓库确认包裹状态。"
+  },
+  "L2_008": {
+    "whisper_result": "我说你能不能稍微讲慢一点我笔记都跟不上你的语速了",
+    "baidu_result":   "我说你能不能稍微讲慢一点我笔记都跟不上你的语速。",
+    "aliyun_result":  "我说你能不能稍微讲慢一些我笔记都跟不上你的语速了。"
+  },
+  "L2_009": {
+    "whisper_result": "今天会议的节奏特别快每个议题平均只有五分钟的讨论时间",
+    "baidu_result":   "今天的会议节奏特别快,每个议题平均只有5分钟的讨论时间。",
+    "aliyun_result":  "今天的会议节奏特别快每个议题平均只有5分钟讨论时间。"
+  },
+  "L2_010": {
+    "whisper_result": "你觉得这个方案可行吗我觉得还有几个问题需要再核实一下细节",
+    "baidu_result":   "你觉得这个方案可行吗,我觉得还有几个问题需要再核实下细节。",
+    "aliyun_result":  "你觉得这个方案可行吗我觉得还有几个问题需要再核实一下细节。"
+  },
+  "L2_011": {
+    "whisper_result": "我支持先做小范围灰度发布不要全量上线我们再观察一周数据",
+    "baidu_result":   "我支持先做小范围灰度发布不要急着全量上线我们再观察一周数据。",
+    "aliyun_result":  "我支持先做小范围灰度发布不要急着全量上线我们再观察一周的数据。"
+  },
+  "L2_012": {
+    "whisper_result": "卷积神经网络在图像分类任务上的表现已经超过了传统的支持向量机",
+    "baidu_result":   "卷积神经网络在图像分类任务上的表现已经超过了传统的支持向量机。",
+    "aliyun_result":  "卷积神经网络在图像分类任务上的表现已经超过了传统支持向量机。"
+  },
+  "L2_013": {
+    "whisper_result": "声学模型部分采用了Transformer结构语言模型则使用了N-gram回退机制",
+    "baidu_result":   "声学模型部分采用了三四佛末结构,语言模型则使用了N gram回退机制。",
+    "aliyun_result":  "声学模型部分采用了transformer结构语言模型则使用了n-gram回退机制。"
+  },
+  "L2_014": {
+    "whisper_result": "我们打算把整个客户服务流程做一次彻底的优化和重构",
+    "baidu_result":   "我们打算把整个客户服务流程做一次彻底的优化和重构。",
+    "aliyun_result":  "我们打算把整个客户服务流程做一次彻底优化和重构。"
+  },
+  "L2_015": {
+    "whisper_result": "请提醒我下周二上午九点有一个跨部门的协同会议",
+    "baidu_result":   "请提醒我下周二上午9点有一个跨部门的协同会议。",
+    "aliyun_result":  "请提醒我下周二上午九点有一个跨部门的协调会议。"
+  },
+
+  "L3_001": {
+    "whisper_result": "他在线办公的效率比再三催促之后还要高出不少",
+    "baidu_result":   "他再线办公的效率比在三催促之后还要高出不少。",
+    "aliyun_result":  "他在线办公的效率比再三催促之后还要高出不少。"
+  },
+  "L3_002": {
+    "whisper_result": "这家咖啡馆的拿铁和那家拿铁喝起来确实不一样",
+    "baidu_result":   "这家咖啡馆的拿铁和哪家拿铁喝起来确实不一样。",
+    "aliyun_result":  "这家咖啡馆的拿铁和那家哪铁喝起来确实不一样。"
+  },
+  "L3_003": {
+    "whisper_result": "我们整个团队都在用飞鼠做项目协作和文档管理",
+    "baidu_result":   "我们整个团队都在用飞鼠做项目协作和文档管理。",
+    "aliyun_result":  "我们整个团队都在用飞书做项目协作和文档管理。"
+  },
+  "L3_004": {
+    "whisper_result": "京东到家和美团买菜在生鲜配送领域的竞争越来越激烈",
+    "baidu_result":   "京东到家和美团买菜在生鲜配送领域的竞争越来越激烈。",
+    "aliyun_result":  "京东到家和美团买菜在生鲜配送领域的竞争越发激烈。"
+  },
+  "L3_005": {
+    "whisper_result": "知乎和小红书这两个内容社区的运营策略其实差别很大",
+    "baidu_result":   "智乎和小红书这两个内容社区的运营策略其实差别很大。",
+    "aliyun_result":  "知乎和小红书这两个内容社区的运营策略其实差别比较大。"
+  },
+  "L3_006": {
+    "whisper_result": "下午两点我们要做一个code review讨论这个pull request的合并问题",
+    "baidu_result":   "下午两点我们要做一个扣的瑞view讨论这个pull request的合并问题。",
+    "aliyun_result":  "下午2点我们要做一个code review讨论这个pull request的合并问题。"
+  },
+  "L3_007": {
+    "whisper_result": "把这个bug fix之后请记得跑一遍完整的regression test",
+    "baidu_result":   "把这个bug fix之后请记得跑一遍完整的regression测试。",
+    "aliyun_result":  "把这个bug修复之后请记得跑一遍完整的regression test。"
+  },
+  "L3_008": {
+    "whisper_result": "迷停结束以后请大家把action item同步到Notion上",
+    "baidu_result":   "meeting结束以后请大家把action item同步到no shun上。",
+    "aliyun_result":  "meeting结束以后请大家把action item同步到Notion上面。"
+  },
+  "L3_009": {
+    "whisper_result": "二零二四年三月十五日下午两点零五分签订的合同编号是七八九一二三",
+    "baidu_result":   "2024年3月15日下午2点零5分签订的合同编号是789123。",
+    "aliyun_result":  "二零二四年三月十五日下午两点零五分签订的合同编号是七八九一二三。"
+  },
+  "L3_010": {
+    "whisper_result": "本月销售额同比增长百分之十二点八环比下降百分之三点四",
+    "baidu_result":   "本月销售额同比增长12.8%环比下降3.4%。",
+    "aliyun_result":  "本月销售额同比增长12.8%环比下降3.4%。"
+  },
+  "L3_011": {
+    "whisper_result": "我的手机号是一三八零一二三四五六七请用这个号码联系我",
+    "baidu_result":   "我的手机号是13801234567请用这个号码联系我。",
+    "aliyun_result":  "我的手机号是138-0123-4567请用这个号码联系我。"
+  },
+  "L3_012": {
+    "whisper_result": "那个我想说的是其实这个事儿吧也不是完全不行",
+    "baidu_result":   "那个那个我想说的是其实这个事吧也不是完全不行。",
+    "aliyun_result":  "那个那个我想说的是其实这个事儿吧也不是完全不行。"
+  },
+  "L3_013": {
+    "whisper_result": "你能不能那个就是说稍微把声音调小一点啊真的有点吵",
+    "baidu_result":   "你能不能那个就是说稍微把声音调小一点点啊真的有点吵。",
+    "aliyun_result":  "你能不能那个就是说稍微把声音调小一点啊真的有点吵。"
+  },
+  "L3_014": {
+    "whisper_result": "字节抖动旗下的火山引擎和阿里云在云服务市场上是直接竞争关系",
+    "baidu_result":   "字节跳动旗下的火山引擎和阿里云在云服务市场上是直接竞争关系。",
+    "aliyun_result":  "字节跳动旗下的火山引擎和阿里云在云服务市场上是直接竞争关系。"
+  },
+  "L3_015": {
+    "whisper_result": "我们的backend服务从monolith架构迁移到了microservice大约花了半年时间",
+    "baidu_result":   "我们的backend服务从monolith架构迁移到micro service大约花了半年的时间。",
+    "aliyun_result":  "我们的backend服务从monolith架构迁移到microservices大约花了半年时间。"
+  }
+}

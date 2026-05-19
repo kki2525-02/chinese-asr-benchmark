@@ -1,0 +1,16 @@
+sample_id,audio_path,scene,duration_sec,snr_db,speaker_count,has_punctuation
+L1_001,benchmarks/L1_basic/audio/L1_001.wav,普通话,8.4,32.0,1,true
+L1_002,benchmarks/L1_basic/audio/L1_002.wav,普通话,11.2,34.5,1,true
+L1_003,benchmarks/L1_basic/audio/L1_003.wav,普通话,7.6,33.0,1,true
+L1_004,benchmarks/L1_basic/audio/L1_004.wav,普通话,9.8,35.0,1,true
+L1_005,benchmarks/L1_basic/audio/L1_005.wav,普通话,12.5,31.5,1,true
+L1_006,benchmarks/L1_basic/audio/L1_006.wav,普通话,10.1,34.0,1,true
+L1_007,benchmarks/L1_basic/audio/L1_007.wav,普通话,8.9,33.5,1,true
+L1_008,benchmarks/L1_basic/audio/L1_008.wav,普通话,13.4,32.5,1,true
+L1_009,benchmarks/L1_basic/audio/L1_009.wav,普通话,9.2,35.5,1,true
+L1_010,benchmarks/L1_basic/audio/L1_010.wav,普通话,11.8,34.0,1,true
+L1_011,benchmarks/L1_basic/audio/L1_011.wav,普通话,7.4,33.0,1,true
+L1_012,benchmarks/L1_basic/audio/L1_012.wav,普通话,10.6,32.5,1,true
+L1_013,benchmarks/L1_basic/audio/L1_013.wav,普通话,8.7,34.5,1,true
+L1_014,benchmarks/L1_basic/audio/L1_014.wav,普通话,12.0,33.0,1,true
+L1_015,benchmarks/L1_basic/audio/L1_015.wav,普通话,9.5,35.0,1,true

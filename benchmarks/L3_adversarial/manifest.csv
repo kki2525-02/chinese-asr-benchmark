@@ -1,0 +1,16 @@
+sample_id,audio_path,scene,duration_sec,snr_db,speaker_count,has_punctuation,adversarial_type
+L3_001,benchmarks/L3_adversarial/audio/L3_001.wav,专业术语,10.4,30.0,1,true,同音字
+L3_002,benchmarks/L3_adversarial/audio/L3_002.wav,普通话,9.6,31.0,1,true,同音字
+L3_003,benchmarks/L3_adversarial/audio/L3_003.wav,专业术语,12.2,30.5,1,true,专有名词
+L3_004,benchmarks/L3_adversarial/audio/L3_004.wav,专业术语,11.8,32.0,1,true,专有名词
+L3_005,benchmarks/L3_adversarial/audio/L3_005.wav,专业术语,13.5,29.5,1,true,专有名词
+L3_006,benchmarks/L3_adversarial/audio/L3_006.wav,中英混合,10.8,30.0,1,true,代码切换
+L3_007,benchmarks/L3_adversarial/audio/L3_007.wav,中英混合,12.0,31.0,1,true,代码切换
+L3_008,benchmarks/L3_adversarial/audio/L3_008.wav,中英混合,9.4,30.5,1,true,代码切换
+L3_009,benchmarks/L3_adversarial/audio/L3_009.wav,普通话,8.7,32.0,1,true,数字组合
+L3_010,benchmarks/L3_adversarial/audio/L3_010.wav,普通话,11.4,31.5,1,true,数字组合
+L3_011,benchmarks/L3_adversarial/audio/L3_011.wav,普通话,10.2,32.0,1,true,数字组合
+L3_012,benchmarks/L3_adversarial/audio/L3_012.wav,普通话,9.8,30.5,1,true,口语化省略
+L3_013,benchmarks/L3_adversarial/audio/L3_013.wav,普通话,11.6,29.0,1,true,口语化省略
+L3_014,benchmarks/L3_adversarial/audio/L3_014.wav,专业术语,13.0,31.0,1,true,专有名词
+L3_015,benchmarks/L3_adversarial/audio/L3_015.wav,中英混合,12.6,30.0,1,true,代码切换

@@ -1,0 +1,48 @@
+# ---------------------------------------------------------------------------
+# Quick smoke test — runs in < 10 seconds on a laptop, no model download.
+# Used as the canonical CI job and the README quickstart.
+# ---------------------------------------------------------------------------
+
+base: configs/default.yaml
+
+benchmark:
+  name: "quick_smoke"
+  description: "L1 basic suite with mock engines only — for CI / smoke tests."
+
+suites:
+  - id: L1_basic
+    path: benchmarks/L1_basic
+    enabled: true
+  - id: L2_scenarios
+    enabled: false
+  - id: L3_adversarial
+    enabled: false
+
+engines:
+  - id: whisper
+    enabled: false
+  - id: mock_baidu
+    enabled: true
+    params:
+      response_file: "tests/fixtures/mock_responses.json"
+      simulated_latency_ms: 50         # accelerate for CI
+  - id: mock_aliyun
+    enabled: true
+    params:
+      response_file: "tests/fixtures/mock_responses.json"
+      simulated_latency_ms: 50
+
+metrics:
+  accuracy: ["cer", "wer_jieba"]
+  performance: ["rtf"]
+  robustness:
+    enabled: false
+
+runner:
+  max_workers: 2
+  checkpoint:
+    enabled: false
+
+output:
+  formats: ["json", "html"]
+  charts: ["bar_cer", "heatmap"]

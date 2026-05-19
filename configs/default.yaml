@@ -1,0 +1,94 @@
+# ---------------------------------------------------------------------------
+# chinese-asr-benchmark · default configuration
+#
+# This file documents every available knob. Other configs (quick_smoke,
+# full_benchmark) override only the fields they care about and inherit the
+# rest from this file via the ``base`` directive.
+# ---------------------------------------------------------------------------
+
+benchmark:
+  name: "default"
+  description: "Balanced evaluation with all three engines on L1 + L2 suites."
+
+# --- Test suites --------------------------------------------------------------
+# Each suite points at a directory under ``benchmarks/`` containing
+# ``manifest.csv`` and ``ground_truth.json``.
+suites:
+  - id: L1_basic
+    path: benchmarks/L1_basic
+    enabled: true
+  - id: L2_scenarios
+    path: benchmarks/L2_scenarios
+    enabled: true
+  - id: L3_adversarial
+    path: benchmarks/L3_adversarial
+    enabled: false
+
+# --- Engines ------------------------------------------------------------------
+# ``id`` must match a class registered via ``@register_engine``.
+# ``params`` is forwarded to the engine constructor.
+engines:
+  - id: whisper
+    enabled: false   # disabled by default: requires model download
+    params:
+      model_size: "base"
+      language: "zh"
+      device: "cpu"
+  - id: mock_baidu
+    enabled: true
+    params:
+      response_file: "tests/fixtures/mock_responses.json"
+      simulated_latency_ms: 600
+  - id: mock_aliyun
+    enabled: true
+    params:
+      response_file: "tests/fixtures/mock_responses.json"
+      simulated_latency_ms: 700
+
+# --- Metrics ------------------------------------------------------------------
+metrics:
+  accuracy:
+    - cer
+    - wer_jieba
+    - wer_space
+    - mer
+    - punctuation_acc
+    - digit_acc
+  performance:
+    - rtf
+    - first_token_latency
+    - peak_memory_mb
+  robustness:
+    enabled: false           # only used when L2/L3 augmentation runs
+    snr_db: [20, 10, 5, 0]
+    speed_factors: [0.5, 1.0, 1.5, 2.0]
+    sample_rates: [8000, 16000, 44100]
+
+# --- Runner -------------------------------------------------------------------
+runner:
+  max_workers: 4
+  retry_per_sample: 1
+  fail_fast: false
+  checkpoint:
+    enabled: true
+    path: "checkpoints/default.json"
+    save_every: 5
+
+# --- Output -------------------------------------------------------------------
+output:
+  results_dir: "results"
+  reports_dir: "reports"
+  formats: ["json", "csv", "html"]
+  charts:
+    - radar          # per-engine accuracy radar
+    - bar_cer        # CER bar chart by engine × scene
+    - scatter_rtf    # RTF vs CER scatter
+    - boxplot        # latency distribution boxplot
+    - line_robust    # SNR/speed degradation curves
+    - heatmap        # engine × scene CER heatmap
+
+# --- Logging ------------------------------------------------------------------
+logging:
+  level: INFO
+  format: "[%(asctime)s] %(levelname)-5s %(name)s — %(message)s"
+  file: "logs/asr_bench.log"

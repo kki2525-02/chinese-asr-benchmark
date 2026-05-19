@@ -1,0 +1,16 @@
+sample_id,audio_path,scene,duration_sec,snr_db,speaker_count,has_punctuation
+L2_001,benchmarks/L2_scenarios/audio/L2_001.wav,中英混合,12.4,30.0,1,true
+L2_002,benchmarks/L2_scenarios/audio/L2_002.wav,中英混合,9.8,32.0,1,true
+L2_003,benchmarks/L2_scenarios/audio/L2_003.wav,中英混合,14.2,31.0,1,true
+L2_004,benchmarks/L2_scenarios/audio/L2_004.wav,方言口音,11.5,28.0,1,true
+L2_005,benchmarks/L2_scenarios/audio/L2_005.wav,方言口音,13.7,27.5,1,true
+L2_006,benchmarks/L2_scenarios/audio/L2_006.wav,嘈杂环境,15.3,8.0,1,true
+L2_007,benchmarks/L2_scenarios/audio/L2_007.wav,嘈杂环境,10.9,5.0,1,true
+L2_008,benchmarks/L2_scenarios/audio/L2_008.wav,快语速,7.2,32.0,1,true
+L2_009,benchmarks/L2_scenarios/audio/L2_009.wav,快语速,8.5,33.0,1,true
+L2_010,benchmarks/L2_scenarios/audio/L2_010.wav,多人对话,18.4,25.0,2,true
+L2_011,benchmarks/L2_scenarios/audio/L2_011.wav,多人对话,21.1,24.0,2,true
+L2_012,benchmarks/L2_scenarios/audio/L2_012.wav,专业术语,13.6,30.0,1,true
+L2_013,benchmarks/L2_scenarios/audio/L2_013.wav,专业术语,16.8,31.5,1,true
+L2_014,benchmarks/L2_scenarios/audio/L2_014.wav,普通话,11.0,33.0,1,true
+L2_015,benchmarks/L2_scenarios/audio/L2_015.wav,普通话,9.6,32.5,1,true

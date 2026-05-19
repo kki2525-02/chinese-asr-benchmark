@@ -1,0 +1,117 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chinese-asr-benchmark"
+version = "0.1.0"
+description = "Industrial-grade multi-dimensional benchmark for Chinese ASR models."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "chinese-asr-benchmark contributors" }
+]
+keywords = [
+    "asr",
+    "speech-recognition",
+    "benchmark",
+    "chinese",
+    "evaluation",
+    "cer",
+    "wer",
+    "whisper",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "click>=8.1.7",
+    "pyyaml>=6.0.1",
+    "pydantic>=2.5.0",
+    "jieba>=0.42.1",
+    "python-Levenshtein>=0.23.0",
+    "regex>=2023.10.3",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "librosa>=0.10.1",
+    "soundfile>=0.12.1",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.13.0",
+    "jinja2>=3.1.2",
+    "psutil>=5.9.6",
+]
+
+[project.optional-dependencies]
+whisper = ["openai-whisper>=20231117"]
+test = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+]
+dev = [
+    "black>=23.12.0",
+    "ruff>=0.1.9",
+    "mypy>=1.7.0",
+]
+
+[project.scripts]
+asr-bench = "asr_bench.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/yourname/chinese-asr-benchmark"
+Issues = "https://github.com/yourname/chinese-asr-benchmark/issues"
+
+[tool.setuptools]
+packages = { find = { include = ["asr_bench*"], exclude = ["tests*"] } }
+include-package-data = true
+
+[tool.setuptools.package-data]
+asr_bench = ["reports/templates/*.j2"]
+
+# ---------------------------------------------------------------------------
+# Tooling
+# ---------------------------------------------------------------------------
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "B", "UP", "N"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra --strict-markers --cov=asr_bench --cov-report=term-missing"
+testpaths = ["tests"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: integration tests that touch IO / external resources",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["asr_bench"]
+omit = [
+    "asr_bench/engines/whisper_engine.py",  # requires whisper model download
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]

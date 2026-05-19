@@ -1,0 +1,80 @@
+# ---------------------------------------------------------------------------
+# Full benchmark — L1 + L2 + L3, all three engines, robustness sweeps on.
+# Expected runtime: 30–60 min on a CPU laptop (Whisper base model is the
+# bottleneck; mock engines complete in seconds).
+# ---------------------------------------------------------------------------
+
+base: configs/default.yaml
+
+benchmark:
+  name: "full_benchmark"
+  description: "Complete L1+L2+L3 evaluation with robustness sweeps."
+
+suites:
+  - id: L1_basic
+    path: benchmarks/L1_basic
+    enabled: true
+  - id: L2_scenarios
+    path: benchmarks/L2_scenarios
+    enabled: true
+  - id: L3_adversarial
+    path: benchmarks/L3_adversarial
+    enabled: true
+
+engines:
+  - id: whisper
+    enabled: true
+    params:
+      model_size: "base"
+      language: "zh"
+      device: "cpu"
+  - id: mock_baidu
+    enabled: true
+    params:
+      response_file: "tests/fixtures/mock_responses.json"
+      simulated_latency_ms: 600
+  - id: mock_aliyun
+    enabled: true
+    params:
+      response_file: "tests/fixtures/mock_responses.json"
+      simulated_latency_ms: 700
+
+metrics:
+  accuracy:
+    - cer
+    - wer_jieba
+    - wer_space
+    - mer
+    - punctuation_acc
+    - digit_acc
+    - entity_acc
+  performance:
+    - rtf
+    - first_token_latency
+    - peak_memory_mb
+  robustness:
+    enabled: true
+    snr_db: [20, 10, 5, 0]
+    speed_factors: [0.5, 1.0, 1.5, 2.0]
+    sample_rates: [8000, 16000, 44100]
+
+runner:
+  max_workers: 4
+  retry_per_sample: 2
+  fail_fast: false
+  checkpoint:
+    enabled: true
+    path: "checkpoints/full_benchmark.json"
+    save_every: 3
+
+output:
+  results_dir: "results"
+  reports_dir: "reports"
+  formats: ["json", "csv", "html"]
+  charts:
+    - radar
+    - bar_cer
+    - scatter_rtf
+    - boxplot
+    - line_robust
+    - heatmap

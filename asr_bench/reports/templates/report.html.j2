@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ results.benchmark_name }} · ASR Benchmark Report</title>
+  <style>
+    :root {
+      --fg: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f9fafb;
+      --bg-card: #ffffff;
+      --accent: #3b82f6;
+      --good: #16a34a;
+      --bad: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+                   "Microsoft YaHei", sans-serif;
+      color: var(--fg); background: var(--bg);
+      font-size: 14px; line-height: 1.5;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 80px; }
+    header {
+      padding: 28px 32px; background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff; border-radius: 16px; margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.18);
+    }
+    header h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+    header p { margin: 0; opacity: 0.85; font-size: 13px; }
+    .meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 16px; font-size: 12px; }
+    .meta span { background: rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 999px; }
+
+    section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+              padding: 22px 24px; margin-bottom: 24px; }
+    section h2 { margin: 0 0 16px; font-size: 17px; }
+    section h3 { margin: 18px 0 10px; font-size: 14px; color: var(--muted); font-weight: 600;
+                 text-transform: uppercase; letter-spacing: 0.04em; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg); font-weight: 600; color: var(--muted); }
+    tr:hover td { background: #f3f4f6; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace; }
+    .num  { text-align: right; font-variant-numeric: tabular-nums; }
+    .good { color: var(--good); }
+    .bad  { color: var(--bad); }
+
+    .chart { display: flex; justify-content: center; padding: 8px 0; }
+    .chart img { max-width: 100%; height: auto; border-radius: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    details { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+    details summary { padding: 8px 12px; cursor: pointer; font-size: 13px; }
+    details > div { padding: 0 12px 12px; }
+
+    .gt   { color: #065f46; }
+    .hyp  { color: #1e3a8a; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 16px 0; }
+  </style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <h1>{{ results.benchmark_name }} · ASR Benchmark Report</h1>
+  <p>{{ results.description or "Chinese ASR multi-dimensional evaluation report." }}</p>
+  <div class="meta">
+    <span>Generated: {{ generated_at }}</span>
+    <span>Engines: {{ results.engines | join(", ") }}</span>
+    <span>Suites: {{ results.suites | join(", ") }}</span>
+    <span>Samples: {{ results.summary.n_samples or 0 }}</span>
+  </div>
+</header>
+
+{# ------------------------------------------------------------------ #}
+{# 1. Per-engine summary                                              #}
+{# ------------------------------------------------------------------ #}
+<section>
+  <h2>Per-engine summary</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Engine</th>
+        {% for m in results.metric_names %}<th class="num">{{ m }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for engine, stats in results.summary.per_engine.items() %}
+      <tr>
+        <td class="mono">{{ engine }}</td>
+        {% for m in results.metric_names %}
+        <td class="num">
+          {% set v = stats.get(m) %}
+          {% if v %}
+            {% if m in ("cer", "wer_jieba", "wer_space", "mer") %}{{ v.mean | pct }}
+            {% elif m == "rtf" %}{{ v.mean | round2 }}
+            {% else %}{{ v.mean | pct }}
+            {% endif %}
+          {% else %}—{% endif %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{# ------------------------------------------------------------------ #}
+{# 2. Charts                                                          #}
+{# ------------------------------------------------------------------ #}
+{% if charts.heatmap or charts.bar_cer %}
+<section>
+  <h2>Accuracy across scenes</h2>
+  <div class="grid-2">
+    {% if charts.heatmap %}<div class="chart"><img alt="heatmap" src="data:image/png;base64,{{ charts.heatmap }}" /></div>{% endif %}
+    {% if charts.bar_cer %}<div class="chart"><img alt="bar chart" src="data:image/png;base64,{{ charts.bar_cer }}" /></div>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if charts.radar or charts.scatter_rtf %}
+<section>
+  <h2>Speed vs quality</h2>
+  <div class="grid-2">
+    {% if charts.radar %}<div class="chart"><img alt="radar" src="data:image/png;base64,{{ charts.radar }}" /></div>{% endif %}
+    {% if charts.scatter_rtf %}<div class="chart"><img alt="rtf scatter" src="data:image/png;base64,{{ charts.scatter_rtf }}" /></div>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if charts.boxplot %}
+<section>
+  <h2>Latency distribution</h2>
+  <div class="chart"><img alt="boxplot" src="data:image/png;base64,{{ charts.boxplot }}" /></div>
+</section>
+{% endif %}
+
+{# ------------------------------------------------------------------ #}
+{# 3. Per-engine × scene table                                        #}
+{# ------------------------------------------------------------------ #}
+<section>
+  <h2>Per-engine × scene</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Engine · Scene</th>
+        {% for m in results.metric_names %}<th class="num">{{ m }}</th>{% endfor %}
+        <th class="num">n</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for key, stats in results.summary.per_engine_scene.items() %}
+      <tr>
+        <td class="mono">{{ key }}</td>
+        {% for m in results.metric_names %}
+        <td class="num">
+          {% set v = stats.get(m) %}
+          {% if v %}
+            {% if m in ("cer", "wer_jieba", "wer_space", "mer") %}{{ v.mean | pct }}
+            {% elif m == "rtf" %}{{ v.mean | round2 }}
+            {% else %}{{ v.mean | pct }}
+            {% endif %}
+          {% else %}—{% endif %}
+        </td>
+        {% endfor %}
+        <td class="num">{% set first = (stats.values() | list)[0] if stats else None %}
+          {{ first.n if first else 0 }}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{# ------------------------------------------------------------------ #}
+{# 4. Per-sample drilldown                                            #}
+{# ------------------------------------------------------------------ #}
+<section>
+  <h2>Per-sample drilldown</h2>
+  {% for sample in results.samples %}
+  <details>
+    <summary>
+      <strong class="mono">{{ sample.sample_id }}</strong>
+      <span style="color: var(--muted)"> · {{ sample.scene }}</span>
+    </summary>
+    <div>
+      <p class="gt"><strong>GT:</strong> {{ sample.ground_truth }}</p>
+      {% for engine_id, m in sample.engines.items() %}
+      <p>
+        <strong class="mono">{{ engine_id }}</strong>
+        <span class="hyp"> · {{ m.hypothesis or "(empty)" }}</span>
+        <span class="num" style="float: right; color: var(--muted)">
+          CER {{ m.cer | pct }} ·
+          latency {{ m.latency_sec | round2 }}s
+        </span>
+      </p>
+      {% endfor %}
+    </div>
+  </details>
+  {% endfor %}
+</section>
+
+<footer>
+  Generated by <span class="mono">chinese-asr-benchmark</span> · MIT License
+</footer>
+
+</main>
+</body>
+</html>
